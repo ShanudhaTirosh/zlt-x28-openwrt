@@ -1,0 +1,115 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* X28 glass theme, loaded after Bootstrap's cascade.css and mobile.css. */
+
+/* ---- Tokens: brand colours from docs/assets/BRAND.md ---- */
+:root {
+	--x28-teal: #14b8a6;
+	--x28-ink: #0f1b2d;
+	--x28-paper: #e6edf3;
+
+	--x28-text: #0f1b2d;
+	--x28-text-soft: #3d4b60;
+	--x28-link: #0b625c;          /* teal is too light for text on white */
+	--x28-focus: #0b625c;
+	--x28-danger: #a3161b;
+	--x28-ok: #0f5f37;
+	--x28-warn: #7a4b00;
+
+	--x28-glass: rgba(255, 255, 255, .72);
+	--x28-solid: rgba(255, 255, 255, .92);
+	--x28-field: rgba(255, 255, 255, .96);
+	--x28-border: rgba(15, 27, 45, .14);
+	--x28-control-border: #6b7a90;
+	--x28-shadow: 0 8px 28px rgba(15, 27, 45, .14);
+	--x28-overlay: rgba(230, 237, 243, .80);
+	--x28-base: #e6edf3;
+	--x28-blur: blur(14px) saturate(1.3);
+	--x28-side: 232px;
+	--x28-bar: 52px;
+
+	/* Bootstrap's own variables, so pages that use them follow the theme */
+	--background-color-h: 210;
+	--background-color-s: 35%;
+	--text-color-h: 216;
+	--text-color-s: 50%;
+	--text-color-l: 12%;
+	--primary-color-high: #0b625c;
+	--primary-color-medium: #0f766e;
+	--primary-color-low: #0b625c;
+	--on-primary-color: #fff;
+}
+
+:root[data-darkmode="true"] {
+	--x28-teal: #2dd4bf;
+	--x28-text: #e6edf3;
+	--x28-text-soft: #b4c0cf;
+	--x28-link: #2dd4bf;
+	--x28-focus: #2dd4bf;
+	--x28-danger: #ff9a9a;
+	--x28-ok: #6ee7a8;
+	--x28-warn: #fcd34d;
+
+	--x28-glass: rgba(15, 27, 45, .68);
+	--x28-solid: rgba(17, 30, 49, .92);
+	--x28-field: #0c1626;
+	--x28-border: rgba(230, 237, 243, .14);
+	--x28-control-border: #71829a;
+	--x28-shadow: 0 8px 28px rgba(0, 0, 0, .4);
+	--x28-overlay: rgba(9, 16, 28, .72);
+	--x28-base: #0b1422;
+
+	--background-color-h: 216;
+	--background-color-s: 45%;
+	--background-color-l: 12%;
+	--text-color-h: 210;
+	--text-color-s: 35%;
+	--text-color-l: 93%;
+	--primary-color-high: #2dd4bf;
+	--primary-color-medium: #14b8a6;
+	--primary-color-low: #0f766e;
+	--on-primary-color: #06201d;
+}
+
+/* Without backdrop blur, translucent panels would be hard to read: make them solid. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	:root { --x28-glass: #fff; --x28-solid: #fff; }
+	:root[data-darkmode="true"] { --x28-glass: #111e31; --x28-solid: #111e31; }
+}
+@media (prefers-reduced-transparency: reduce) {
+	:root { --x28-glass: #fff; --x28-solid: #fff; }
+	:root[data-darkmode="true"] { --x28-glass: #111e31; --x28-solid: #111e31; }
+}
+
+/* ---- Background: overlay, picture, and a gradient that shows when the picture is missing ---- */
+html { background: var(--x28-base); }
+body { background: transparent; color: var(--x28-text); }
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -2;
+	background:
+		linear-gradient(var(--x28-overlay), var(--x28-overlay)),
+		url(bg.jpg) center / cover no-repeat,
+		radial-gradient(circle at 15% 20%, #14776f, transparent 55%),
+		radial-gradient(circle at 85% 80%, #1d3f78, transparent 55%),
+		var(--x28-base);
+}
+a, a:visited { color: var(--x28-link); }
+:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, .cbi-dropdown:focus-visible, [tabindex]:focus-visible {
+	outline: 2px solid var(--x28-focus);
+	outline-offset: 2px;
+}
+#maincontent:focus { outline: 0; }
+
+/*== components ==*/
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: .001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .001ms !important;
+		scroll-behavior: auto !important;
+	}
+}

@@ -190,7 +190,7 @@ def read_packages(spec=PACKAGES, root=None):
             if dest.startswith('/etc/init.d/'):
                 inits.append(dest.rsplit('/', 1)[1])
         scripts = []
-        if inits:
+        if inits or s.get('postinst'):
             def script(verb):
                 commands = [f'[ -n "${{IPKG_INSTROOT}}" ] || /etc/init.d/{i} {verb}\n' for i in inits]
                 if verb == 'enable' and s.get('postinst'):

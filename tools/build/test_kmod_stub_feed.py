@@ -242,7 +242,7 @@ class Build(unittest.TestCase):
     def test_x28_base_requires_every_other_package_of_the_spec(self):
         pk = {p[0]: p for p in f.read_packages()}
         base = set(pk['x28-base'][1].split(', '))
-        others = set(pk) - {'x28-base'}
+        others = set(pk) - {'x28-base', 'luci-theme-x28'}  # the theme is optional and can be removed
         self.assertEqual(others - base, set(), 'a package of the spec is not protected by x28-base')
         self.assertEqual(base - others, {'kernel', 'x28-kmods', 'x28-nrband'})  # the kernel record, the loader and the band tool, which are built elsewhere
         # nothing depends on x28-base, or removing it would be refused
