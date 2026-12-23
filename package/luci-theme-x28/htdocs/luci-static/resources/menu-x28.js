@@ -3,12 +3,23 @@
 'use strict';
 'require baseclass';
 'require ui';
+'require poll';
 
 return baseclass.extend({
 	__init__: function() {
 		this.bindThemeButton();
 		this.bindDrawer();
+		this.pauseWhenHidden();
 		ui.menu.load().then(L.bind(this.render, this));
+	},
+
+	// The router has no fan: a tab nobody looks at should not keep polling it.
+	pauseWhenHidden: function() {
+		var paused = false;
+		document.addEventListener('visibilitychange', function() {
+			if (document.hidden && poll.active()) { paused = true; poll.stop(); }
+			else if (!document.hidden && paused) { paused = false; poll.start(); }
+		});
 	},
 
 	bindThemeButton: function() {
