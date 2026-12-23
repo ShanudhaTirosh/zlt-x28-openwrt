@@ -196,7 +196,7 @@ def read_packages(spec=PACKAGES, root=None):
                 if verb == 'enable' and s.get('postinst'):
                     commands.append(f'[ -n "${{IPKG_INSTROOT}}" ] || {s["postinst"]} || exit $?\n')
                 return ('#!/bin/sh\n' + ''.join(commands) + 'exit 0\n').encode()
-            scripts = [('postinst', script('enable')), ('prerm', script('disable'))]
+            scripts = [('postinst', script('enable'))] + ([('prerm', script('disable'))] if inits else [])  # nothing to disable without one
         if conf:
             scripts.append(('conffiles', ''.join(c + '\n' for c in conf).encode(), 0o644))
         out.append((name, ', '.join(s.get('depends', '').split()), ' '.join(s['description'].split()), files, 'all', scripts,

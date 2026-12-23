@@ -210,7 +210,7 @@ class Build(unittest.TestCase):
                 if dest.startswith('./etc/init.d/'):
                     self.assertRegex(data.decode(), r'(?m)^START=\d+$', dest)  # `enable` needs it
                     self.assertEqual(mode, 0o755, dest)
-            if any(s[0] in ('postinst', 'prerm') for s in scripts):  # the enable and disable scripts exist for init scripts only
+            if any(s[0] == 'prerm' for s in scripts):  # the disable script exists for init scripts only
                 self.assertTrue(any(d.startswith('./etc/init.d/') for d, _, _ in files), name)
 
     def test_a_config_file_is_listed_in_conffiles_and_a_package_may_have_no_files(self):
