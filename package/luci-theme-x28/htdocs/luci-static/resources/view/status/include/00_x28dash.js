@@ -6,7 +6,7 @@
 'require rpc';
 'require ui';
 
-var MODEM_EVERY = 15000;   // AT commands cost more than the rest: ask the modem less often than the 5 s page poll
+var MODEM_EVERY = 60000;   // each run is several AT commands, per open tab: far less often than the 5 s page poll
 var SAMPLES = 60;          // 5 minutes of traffic at 5 s
 
 var callInfo = rpc.declare({ object: 'system', method: 'info' });

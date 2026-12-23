@@ -11,7 +11,7 @@ If the web UI breaks, over SSH:
 uci set luci.main.mediaurlbase=/luci-static/bootstrap && uci commit luci
 ```
 
-The dashboard is part of the package, not of the theme, so it stays until `opkg remove luci-theme-x28`. After removing the
+The dashboard is part of the package, not of the theme, so it stays (and reads the modem once a minute per open tab) until `opkg remove luci-theme-x28`. After removing the
 package, run the command above if the theme is still selected (LuCI itself falls back to another theme when the files are gone).
 
 ## Your own background
@@ -29,6 +29,6 @@ The image build lives in mralinp/x28-flasher, which does not know this package y
 
 ## Not verified on hardware
 
-The dashboard on a real modem (the 5G band comes from `x28-modem-status` cell lines), `thermal_zone0` being `soc_max` and its
+That the templates render on a unit (install with an SSH session open, then load the login page before closing it), the dashboard on a real modem (the 5G band comes from `x28-modem-status` cell lines), `thermal_zone0` being `soc_max` and its
 read permission through rpcd, traffic counters of the 5G interface, Passwall2 pages, a firmware upgrade from the new UI, and
 removal or upgrade of the package on a unit.

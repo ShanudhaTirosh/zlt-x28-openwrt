@@ -122,7 +122,7 @@ body { padding: 0; }
 .x28-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .x28-logo-dark, :root[data-darkmode="true"] .x28-logo-light { display: none; }
 :root[data-darkmode="true"] .x28-logo-dark { display: block; }
-#indicators { margin-left: auto; display: flex; gap: .3em; flex-wrap: wrap; justify-content: flex-end; min-width: 0; overflow: hidden; }
+#indicators { margin-left: auto; display: flex; gap: .3em; white-space: nowrap; min-width: 0; overflow-x: auto; }
 #x28-theme, #x28-burger { flex: none; min-height: 36px; min-width: 36px; padding: 0 .7em; border-radius: 10px; border: 1px solid var(--x28-control-border); background: var(--x28-field); color: var(--x28-text); line-height: 34px; cursor: pointer; }
 #x28-burger { display: none; font-size: 18px; }
 #x28-side { top: var(--x28-bar); bottom: 0; left: 0; width: var(--x28-side); overflow-y: auto; overscroll-behavior: contain; padding: 10px 8px 24px; border-right-width: 1px; }
